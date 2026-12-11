@@ -12,5 +12,6 @@
 - [ ] Mã lỗi mới có đủ tiếng Việt và tiếng Anh
 - [ ] Endpoint mới đã gắn quyền (hoặc cố ý để công khai)
 - [ ] Sửa entity thì đã tạo migration
+- [ ] Thêm, bỏ hoặc đổi nghĩa bảng, cụm, khái niệm nghiệp vụ thì đã cập nhật `docs/database/overview.md` (chỉ đổi cột thì không cần)
 - [ ] Cấu hình mới đã thêm vào `appsettings.Example.json`
 - [ ] Không có mật khẩu, khóa hay dữ liệu thật trong code

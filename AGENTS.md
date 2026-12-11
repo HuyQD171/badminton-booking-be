@@ -41,6 +41,7 @@ api → application, infrastructure · infrastructure → application · applica
 - Đặt sân: trong transaction, khóa dòng sân (`FOR NO KEY UPDATE`) trước khi ghi; nhiều sân thì khóa theo thứ tự `Id`.
 - KHÔNG nới hay xóa constraint database để "cho chạy được".
 - Sửa entity/configuration thì tạo migration trong cùng PR. KHÔNG sửa migration đã merge.
+- Database là code first: cột và ràng buộc lấy từ `domain/entities` và `infrastructure/persistence/configurations`, KHÔNG lấy từ tài liệu. Đụng database thì đọc `docs/database/overview.md` trước. Đừng giả định database chặn hộ: không thấy ràng buộc trong configuration hay migration thì handler phải tự kiểm.
 - KHÔNG đưa mật khẩu, khóa, connection string thật vào code hay commit.
 
 ## Khi làm X thì đọc Y
@@ -51,7 +52,8 @@ api → application, infrastructure · infrastructure → application · applica
 | Thêm quyền | `CONTRIBUTING.md` mục Quyền; `domain/PermissionCodes.cs`; `infrastructure/persistence/seeding/ReferenceDataSeeder.cs` |
 | Thêm cấu hình nền tảng | `domain/PlatformConfigRules.cs` + `ReferenceDataSeeder.cs` |
 | Lỗi sinh từ constraint DB | `application/common/ConstraintViolationBehavior.cs` (`ConstraintErrorMap`) |
-| Đặt sân, thanh toán, tiền | `CONTRIBUTING.md` mục 4 |
+| Đặt sân, thanh toán, tiền | `CONTRIBUTING.md` mục 4; `docs/database/overview.md` mục 6 |
+| Entity, bảng, cụm nghiệp vụ, từ khóa nghiệp vụ | `be_rallyhubv2/be_rallyhubv2.api/docs/database/overview.md` (và `docs/database/<cụm>.md` nếu có) |
 | Câu hỏi "vì sao lại làm thế này" | `be_rallyhubv2/be_rallyhubv2.api/docs/decisions/` |
 | Code theo một User Story | TDD đã duyệt trong `be_rallyhubv2/be_rallyhubv2.api/docs/tdd/` |
 
