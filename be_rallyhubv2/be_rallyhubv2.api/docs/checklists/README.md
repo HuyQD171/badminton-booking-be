@@ -66,6 +66,6 @@ Dòng đầu tiên luôn là dòng **Kết luận**, để người và máy đ�
 
 | Ai | Để ở đâu |
 |---|---|
-| Member tự kiểm (`/rh-self-check`) | Dán vào mô tả PR |
+| Member tự kiểm (soát theo checklist) | Dán vào mô tả PR |
 | Leader review (`/rh-review-*`, `/rh-test`) | Máy leader: `be_rallyhubv2/be_rallyhubv2.api/store/teamwork/reviews/<ID>/` (không lên git). Leader tự dán phần "Phát hiện" lên PR |
 | Workflow tự động (`/rh-flow`) | Máy leader: `be_rallyhubv2/be_rallyhubv2.api/store/teamwork/runs/<US-ID>/` |
