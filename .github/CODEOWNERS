@@ -4,3 +4,12 @@
 /CONTRIBUTING.md                                     @white230906
 /be_rallyhubv2/be_rallyhubv2.api/docs/decisions/     @white230906
 /.github/CODEOWNERS                                  @white230906
+
+# Workflow US/TDD: template, checklist, tài liệu đã duyệt, skill AI, script
+/be_rallyhubv2/be_rallyhubv2.api/docs/templates/     @white230906
+/be_rallyhubv2/be_rallyhubv2.api/docs/checklists/    @white230906
+/be_rallyhubv2/be_rallyhubv2.api/docs/stories/       @white230906
+/be_rallyhubv2/be_rallyhubv2.api/docs/tdd/           @white230906
+/.claude/                                            @white230906
+/.agents/                                            @white230906
+/scripts/                                            @white230906

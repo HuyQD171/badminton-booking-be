@@ -56,12 +56,19 @@ api → application, infrastructure · infrastructure → application · applica
 | Entity, bảng, cụm nghiệp vụ, từ khóa nghiệp vụ | `be_rallyhubv2/be_rallyhubv2.api/docs/database/overview.md` (và `docs/database/<cụm>.md` nếu có) |
 | Câu hỏi "vì sao lại làm thế này" | `be_rallyhubv2/be_rallyhubv2.api/docs/decisions/` |
 | Code theo một User Story | TDD đã duyệt trong `be_rallyhubv2/be_rallyhubv2.api/docs/tdd/` |
+| Viết hoặc duyệt US / TDD | `be_rallyhubv2/be_rallyhubv2.api/docs/templates/` (bắt đầu từ `README.md`) + `docs/checklists/` |
+| Review code, tự kiểm trước PR | `docs/checklists/README.md` + `docs/checklists/review-code.md` |
+| Test tính năng, viết file `.http` | `docs/checklists/test-feature.md` |
 
 (Đường dẫn `application/...`, `domain/...`, `infrastructure/...`, `api/...` ở trên nằm trong `be_rallyhubv2/be_rallyhubv2.<tên project>/`.)
 
 ## Workflow (bắt buộc)
-- KHÔNG viết code tính năng khi chưa có TDD `status: approved` trong `docs/tdd/`. Thiếu thì dừng và báo người dùng.
-- Code phải theo đúng TDD đã duyệt. Thấy TDD sai hoặc thiếu: dừng, báo người dùng; không tự đổi thiết kế.
+- "TDD" trong repo này là **tài liệu thiết kế kỹ thuật** (`docs/tdd/`), KHÔNG phải test-driven development.
+- US ở `docs/stories/US-<CỤM>-<NNN>-*.md`, TDD ở `docs/tdd/TDD-<CỤM>-<NNN>-*.md` (`docs/` = `be_rallyhubv2/be_rallyhubv2.api/docs/`). Viết theo `docs/templates/`.
+- KHÔNG viết code tính năng khi TDD chưa `status: approved`. Thiếu thì dừng và báo người dùng.
+- Code theo đúng TDD: đúng API, đúng mã lỗi, đúng file. Test viết theo **mục Test Plan** của TDD; mỗi test gắn `[Trait("Spec", "TDD-<CỤM>-<NNN>/Txx")]`.
+- TDD sai hoặc thiếu: dừng, báo người dùng; không tự đổi thiết kế, không tự thêm nghiệp vụ.
+- Chỉ leader được đổi `status` sang `approved`.
 - Không làm việc ngoài phạm vi task (không tự refactor, không thêm tính năng "tiện tay").
 
 ## Lệnh
@@ -74,6 +81,7 @@ api → application, infrastructure · infrastructure → application · applica
 ## Git
 - Nhánh từ `develop`: `feature/...`, `bugfix/...`, `hotfix/...`. Commit theo Conventional Commits `type(scope): mô tả`.
 - Không commit hay push nếu người dùng không yêu cầu. Không dùng `--no-verify`.
+- AI không tự chạy `git merge`, `git rebase`, `git reset`, không tạo hay merge PR. Người dùng tự làm.
 
 ## File bị cấm
 - KHÔNG tạo `AGENTS.override.md` ở bất kỳ đâu. KHÔNG commit `CLAUDE.local.md`.

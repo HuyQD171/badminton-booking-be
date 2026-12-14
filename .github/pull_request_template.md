@@ -1,3 +1,10 @@
+## Spec
+
+<!-- PR tính năng: bắt buộc. PR chỉ sửa hạ tầng, CI, tài liệu chung: ghi "Không áp dụng". -->
+
+- US: `US-<CỤM>-<NNN>` · TDD: `TDD-<CỤM>-<NNN>` (phải `approved`)
+- Kết quả tự kiểm (`/rh-self-check code`): <dán dòng Kết luận và bảng Phát hiện>
+
 ## Làm gì và vì sao
 
 <!-- 1-3 câu. Link issue/task nếu có. -->

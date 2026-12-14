@@ -34,6 +34,10 @@ jobs:
         run: |
           bad=$(git ls-files | grep -E '(^|/)(AGENTS\.override\.md|CLAUDE\.local\.md)$' || true)
           if [ -n "$bad" ]; then echo "File cấm bị commit: $bad"; exit 1; fi
+      - name: Kiểm hình thức User Story và TDD (docs/stories, docs/tdd)
+        run: bash scripts/check-docs.sh
+      - name: Skill dùng chung Claude Code và Codex phải khớp (sửa bằng "bash scripts/sync-skills.sh")
+        run: bash scripts/sync-skills.sh --check
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x

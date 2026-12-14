@@ -474,8 +474,11 @@ $RECYCLE.BIN/
 .docker/.env.*
 !.docker/.env.sample
 .env
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/agents/
 .template-tests/
+http-client.private.env.json
 
 # Local ASP.NET Core settings containing development secrets
 **/appsettings.Development.json
