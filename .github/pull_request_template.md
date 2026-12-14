@@ -3,7 +3,7 @@
 <!-- PR tính năng: bắt buộc. PR chỉ sửa hạ tầng, CI, tài liệu chung: ghi "Không áp dụng". -->
 
 - US: `US-<CỤM>-<NNN>` · TDD: `TDD-<CỤM>-<NNN>` (phải `approved`)
-- Kết quả tự kiểm (`/rh-self-check code`): <dán dòng Kết luận và bảng Phát hiện>
+- Kết quả tự kiểm theo `be_rallyhubv2/be_rallyhubv2.api/docs/checklists/review-code.md`: <dòng Kết luận và các lỗi còn lại>
 
 ## Làm gì và vì sao
 

@@ -474,9 +474,8 @@ $RECYCLE.BIN/
 .docker/.env.*
 !.docker/.env.sample
 .env
-.claude/*
-!.claude/skills/
-!.claude/agents/
+.claude/
+.agents/
 .template-tests/
 http-client.private.env.json
 
