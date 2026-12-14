@@ -34,7 +34,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="docs\db_configuration_code\" />
+      <Folder Include="docs\" />
+      <Folder Include="store\db_configuration_code\" />
+      <Folder Include="store\teamwork\context\" />
     </ItemGroup>
 
 </Project>
