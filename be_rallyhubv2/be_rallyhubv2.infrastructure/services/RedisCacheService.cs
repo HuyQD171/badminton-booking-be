@@ -19,7 +19,7 @@ public sealed class RedisCacheService(IDistributedCache cache, RedisGuard guard)
         {
             return default;
         }
-        
+
         return json is null ? default : JsonSerializer.Deserialize<T>(json);
 
     }

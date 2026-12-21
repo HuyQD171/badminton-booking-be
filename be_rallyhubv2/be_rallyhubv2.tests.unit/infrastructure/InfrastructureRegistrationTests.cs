@@ -64,7 +64,7 @@ public class InfrastructureRegistrationTests
 
         Assert.Throws<InvalidOperationException>(() => Build(settings));
     }
-    
+
     [Fact, Trait("Spec", "TDD-PLATFORM-001/T15")]
     public void Resolving_the_cache_does_not_connect_to_redis()
     {

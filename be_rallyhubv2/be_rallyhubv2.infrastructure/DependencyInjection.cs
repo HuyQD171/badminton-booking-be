@@ -89,7 +89,7 @@ public static class DependencyInjection
             .BindConfiguration(sectionName)
             .ValidateDataAnnotations()
             .ValidateOnStart();
-    
+
     //Redis: một multiplexer dùng chung + bộ ngắt
     public static IServiceCollection AddRedis(this IServiceCollection services, string connectionString)
     {
