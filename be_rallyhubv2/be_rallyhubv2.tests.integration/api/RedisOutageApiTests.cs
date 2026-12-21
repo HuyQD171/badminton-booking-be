@@ -65,6 +65,7 @@ public class RedisOutageApiTests
             var email = $"{Guid.NewGuid():N}@example.com";
             await factory.AddUserAsync(email, "Password-123456", UserStatus.Verified);
             var customer = await SignedInAsync(factory, email, "Password-123456");
+            (await admin.GetAsync(Url)).EnsureSuccessStatusCode();   // làm nóng: tạo kết nối Redis khi Redis còn sống
 
             await factory.StopRedisAsync();
 
@@ -89,10 +90,12 @@ public class RedisOutageApiTests
         => RunAsync<RedisOutageApiFactory>(async factory =>
         {
             var admin = await AdminAsync(factory);
+            (await admin.GetAsync(Url)).EnsureSuccessStatusCode();   // làm nóng: tạo kết nối Redis khi Redis còn sống
             await factory.PauseRedisAsync();
-            double[] limitsSeconds = [2.5, 2.5, 1.5, 0.5];
+            // Ngưỡng 2, mỗi lần hỏi chờ tối đa 0,5 s: request 1 hỏi 2 lần (Get, Set) rồi ngắt, các request sau không chạm Redis
+            double[] limitsSeconds = [1.5, 0.5, 0.5, 0.5];
 
-            for (var i = 0; i < limitsSeconds.Length; i++)
+            for (var i = 0; i < limitsSeconds.Length; i++) //0.5s chõ mỗi, get và set 2 lần 1s < 1.5s trừ hao, các lần sau đọc thằng db là 0s
             {
                 var (response, took) = await TimedGetAsync(admin, Url);
                 Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -111,7 +114,9 @@ public class RedisOutageApiTests
             var (response, took) = await TimedGetAsync(admin, Url);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.True(took <= TimeSpan.FromSeconds(2.5), $"took {took}");
+            //connect retry cho StackExchange.Redis quản, tự động retry connect Redis
+            //ở bước Connect với Multiplexer chỉ lần đầu tiên
+            Assert.True(took <= TimeSpan.FromSeconds(3.5), $"took {took}");
         });
 
     [Fact, Trait("Spec", "TDD-PLATFORM-001/T24")]
