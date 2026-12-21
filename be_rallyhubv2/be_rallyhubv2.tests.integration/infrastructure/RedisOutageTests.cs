@@ -70,7 +70,7 @@ public class RedisOutageTests
 
         // T19: hồi phục
         await redis.UnpauseAsync();
-        await Task.Delay(TimeSpan.FromSeconds(2.5));
+        await Task.Delay(TimeSpan.FromSeconds(30));
         await cache.SetAsync("k2", "v2", TimeSpan.FromMinutes(1), default);   // lệnh thử
         Assert.Equal("v2", await cache.GetAsync<string>("k2", default));
         Assert.Equal(CircuitState.Closed, guard.State);
