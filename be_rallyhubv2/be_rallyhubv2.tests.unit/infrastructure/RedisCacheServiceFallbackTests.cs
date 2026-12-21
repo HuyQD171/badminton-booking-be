@@ -58,7 +58,7 @@ public class RedisCacheServiceFallbackTests
     }
 
     [Fact, Trait("Spec", "TDD-PLATFORM-001/T14")]
-    public async Task Permission_check_reads_database_and_circuit_opens_on_the_third_request()
+    public async Task Permission_check_reads_database_and_circuit_opens_on_the_first_request()
     {
         var permissions = new PermissionService(new FixedPermissionRepository(), _cache);
         var callsAfterEachRequest = new List<int>();
@@ -69,6 +69,7 @@ public class RedisCacheServiceFallbackTests
             callsAfterEachRequest.Add(_redis.Calls);
         }
 
-        Assert.Equal([2, 4, 5, 5], callsAfterEachRequest);
+        // Ngưỡng 2: request 1 hỏi Redis 2 lần (Get, Set) đều lỗi nên ngắt, các request sau không chạm Redis
+        Assert.Equal([2, 2, 2, 2], callsAfterEachRequest);
     }
 }

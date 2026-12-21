@@ -59,10 +59,10 @@ public class RedisOutageTests
 
         // T18: treo
         await redis.PauseAsync();
-        for (var i = 1; i <= 5; i++)
+        for (var i = 1; i <= 2; i++)   // ngưỡng mặc định 2 lỗi, mỗi lỗi chờ tối đa 0,5 s
         {
             var took = await TimeAsync(async () => Assert.Null(await cache.GetAsync<string>("k", default)));
-            Assert.True(took <= TimeSpan.FromSeconds(1.5), $"call {i}: {took}");
+            Assert.True(took <= TimeSpan.FromSeconds(1), $"call {i}: {took}");
         }
         var blocked = await TimeAsync(async () => Assert.Null(await cache.GetAsync<string>("k", default)));
         Assert.True(blocked < TimeSpan.FromMilliseconds(50), $"blocked call: {blocked}");
