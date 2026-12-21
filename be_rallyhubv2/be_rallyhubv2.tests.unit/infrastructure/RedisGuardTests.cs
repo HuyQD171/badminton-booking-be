@@ -69,11 +69,12 @@ public class RedisGuardTests
 
         using var cts = new CancellationTokenSource();
         var trial = guard.ExecuteAsync(Forever, cts.Token);
-        cts.Cancel();
+        cts.Cancel();//treo và bị hủy => half open -> open
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => trial);
 
         Assert.Equal(1, Count("circuit opened"));
-        Assert.Equal("ok", await guard.ExecuteAsync(_ => Task.FromResult("ok"), default));
+        Assert.Equal("ok", await guard.ExecuteAsync(_ => Task.FromResult("ok"), default));//gọi lại thành công -> halfopen -> sang closed
+        //OnAbandoned giữ openedAt như cũ nên 30s đã trôi qua
         Assert.Equal(CircuitState.Closed, guard.State);
         Assert.Equal(1, Count("circuit closed"));
     }
