@@ -10,8 +10,8 @@ public sealed class RedisOptions
     public const string SectionName = "Redis";
     [Range(1, 100)]     public int FailureThreshold { get; init; } = 2;
     [Range(1, 600)]     public int BreakSeconds { get; init; } = 30;
-    [Range(100, 30000)] public int OperationTimeoutMs { get; init; } = 500;
-    [Range(100, 30000)] public int ConnectTimeoutMs { get; init; } = 1000;
+    [Range(100, 30000)] public int OperationTimeoutMs { get; init; } = 500;//chờ hỏi cache
+    [Range(100, 30000)] public int ConnectTimeoutMs { get; init; } = 1000;//timouet khi kết nối TCP tạo multiplexer
     //2 request fail th ngắt, mỗi lần ngắn thì ngắt 30s, mỗi lệnh chờ 500ms,
         //lần connect đầu tiên chờ 1s
 }
