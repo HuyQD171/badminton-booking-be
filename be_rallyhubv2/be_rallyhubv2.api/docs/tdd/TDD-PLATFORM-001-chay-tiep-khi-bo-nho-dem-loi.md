@@ -490,7 +490,7 @@ Không áp dụng: không gọi dịch vụ bên ngoài mới. Redis là hạ t�
 | 6 | Không `StopAsync` rồi `StartAsync` container trong test hồi phục, vì Testcontainers cấp cổng mới. Hồi phục khi tắt hẳn (M5) kiểm bằng tay ở T25 | Chấp nhận |
 | 7 | Khi Redis chết, mỗi request có kiểm quyền đọc DB, nên tải DB tăng. Lượng request hiện thấp | Chấp nhận |
 
-Không có `[Cần xác nhận]`.
+Không có câu hỏi mở.
 
 ## 13. References
 
