@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
     <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
     <resheader name="version"><value>2.0</value></resheader>
@@ -34,4 +34,8 @@
     <data name="Platform.ConfigNotFound" xml:space="preserve"><value>Configuration &quot;{0}&quot; does not exist.</value></data>
     <data name="Platform.ValueOutOfRange" xml:space="preserve"><value>Value must be between {0} and {1}.</value></data>
 
+    <data name="Favorite.FacilityIdRequired" xml:space="preserve"><value>Facility id is required.</value></data>
+    <data name="Favorite.NotFound" xml:space="preserve"><value>This facility is not in your favorites.</value></data>
+    <data name="Favorite.AlreadyExists" xml:space="preserve"><value>This facility is already in your favorites.</value></data>
+    <data name="Favorite.FacilityUnavailable" xml:space="preserve"><value>This facility does not exist or is not active.</value></data>
 </root>
